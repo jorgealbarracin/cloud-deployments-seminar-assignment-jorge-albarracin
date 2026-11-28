@@ -37,7 +37,6 @@ export class MusicalsComponent implements OnInit {
   addMusical(): void {
 
     const title = this.newMusical.trim();
-
     if (!title) {
       return;
     }

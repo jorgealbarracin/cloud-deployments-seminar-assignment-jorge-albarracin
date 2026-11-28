@@ -77,7 +77,6 @@ def get_musicals():
     finally:
         db.close()
 
-
 @app.post("/musicals")
 def create_musical(musical: MusicalCreate):
 
@@ -101,7 +100,6 @@ def create_musical(musical: MusicalCreate):
 
     finally:
         db.close()
-
 
 @app.put("/musicals/{musical_id}/seen")
 def mark_as_seen(musical_id: int):
@@ -135,7 +133,6 @@ def mark_as_seen(musical_id: int):
 
     finally:
         db.close()
-
 
 @app.delete("/musicals/{musical_id}")
 def delete_musical(musical_id: int):

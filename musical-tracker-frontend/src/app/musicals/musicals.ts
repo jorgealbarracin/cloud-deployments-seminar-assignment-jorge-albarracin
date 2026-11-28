@@ -15,7 +15,6 @@ import { MusicalService } from '../services/musical.service';
 export class MusicalsComponent implements OnInit {
 
   musicals: Musical[] = [];
-
   newMusical = '';
 
   constructor(

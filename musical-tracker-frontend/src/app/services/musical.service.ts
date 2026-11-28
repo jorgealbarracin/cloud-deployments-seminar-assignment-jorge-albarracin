@@ -8,7 +8,7 @@ import { Musical } from '../models/musical';
 })
 export class MusicalService {
 
-  private apiUrl = 'http://localhost:8000';
+  private apiUrl = 'https://musicalstracker-backend.orangebush-ec60d2f0.italynorth.azurecontainerapps.io';
 
   constructor(private http: HttpClient) {}
 

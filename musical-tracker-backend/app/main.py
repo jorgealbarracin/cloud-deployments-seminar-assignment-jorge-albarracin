@@ -12,10 +12,7 @@ DB_DATABASE = os.getenv("DB_DATABASE")
 DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 
-FRONTEND_URL = os.getenv(
-    "FRONTEND_URL",
-    "http://localhost:4200"
-)
+FRONTEND_URL = "https://musicalstracker-frontend.orangebush-ec60d2f0.italynorth.azurecontainerapps.io"
 
 connection_string = (
     f"mssql+pyodbc://{DB_USER}:{DB_PASSWORD}"

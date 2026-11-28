@@ -7,10 +7,6 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String, Boolean
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# =====================================================
-# CONFIGURACION
-# =====================================================
-
 DB_SERVER = os.getenv("DB_SERVER")
 DB_DATABASE = os.getenv("DB_DATABASE")
 DB_USER = os.getenv("DB_USER")
@@ -39,10 +35,6 @@ SessionLocal = sessionmaker(
 
 Base = declarative_base()
 
-# =====================================================
-# MODELO
-# =====================================================
-
 class Musical(Base):
     __tablename__ = "Musicals"
 
@@ -50,12 +42,7 @@ class Musical(Base):
     title = Column(String(255), nullable=False)
     seen = Column(Boolean, default=False)
 
-# crea la tabla si no existe
 Base.metadata.create_all(bind=engine)
-
-# =====================================================
-# FASTAPI
-# =====================================================
 
 app = FastAPI()
 
@@ -67,16 +54,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# =====================================================
-# DTO
-# =====================================================
-
 class MusicalCreate(BaseModel):
     title: str
-
-# =====================================================
-# ENDPOINTS
-# =====================================================
 
 @app.get("/musicals")
 def get_musicals():

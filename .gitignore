@@ -1,0 +1,17 @@
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/terraform.tfvars
+**/node_modules/
+**/.angular/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+.vscode/
+**/.vscode/
+*.log
+.env
+.env.*
+credential.json
+.DS_Store
+Thumbs.db

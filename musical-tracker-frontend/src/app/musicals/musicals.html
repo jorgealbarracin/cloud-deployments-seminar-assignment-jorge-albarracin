@@ -1,0 +1,62 @@
+<div class="container">
+
+  <h1>🎭 Musical Tracker</h1>
+
+  <div class="add-form">
+
+    <input
+      type="text"
+      placeholder="Add a musical..."
+      [(ngModel)]="newMusical"
+      (keyup.enter)="addMusical()"
+    />
+
+    <button (click)="addMusical()">
+      Add Musical
+    </button>
+
+  </div>
+
+  <ul class="musical-list">
+
+    <li *ngFor="let musical of musicals">
+
+      <div class="musical-info">
+
+        <span
+          class="status"
+          [class.seen]="musical.seen"
+        >
+          {{ musical.seen ? '✅' : '❌' }}
+        </span>
+
+        <span>
+          {{ musical.title }}
+        </span>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          *ngIf="!musical.seen"
+          class="seen-btn"
+          (click)="markAsSeen(musical.id)"
+        >
+          Mark as Seen
+        </button>
+
+        <button
+          class="delete-btn"
+          (click)="removeMusical(musical.id)"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </li>
+
+  </ul>
+
+</div>

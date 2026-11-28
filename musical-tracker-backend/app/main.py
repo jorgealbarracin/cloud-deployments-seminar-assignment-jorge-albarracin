@@ -43,7 +43,6 @@ class Musical(Base):
     seen = Column(Boolean, default=False)
 
 Base.metadata.create_all(bind=engine)
-
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
